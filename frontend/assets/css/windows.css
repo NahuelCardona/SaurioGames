@@ -1,0 +1,205 @@
+dialog.window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  max-height: 400px;
+
+  flex-direction: column;
+  gap: 8px;
+  border: none;
+  border-radius: 24px;
+
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+dialog[open] {
+  overflow: none;
+  display: flex;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+dialog#playWindow {
+  position: fixed;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -100%);
+
+  padding: 28px 20px;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  border: none;
+}
+
+dialog#playWindow form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: 1fr auto;
+  grid-template-areas:
+    "form button"
+    "select button";
+  gap: 20px;
+}
+
+dialog#playWindow form h3 {
+  grid-area: form;
+  color: #f2f2f2;
+  padding-bottom: 22px;
+}
+
+dialog#playWindow select#cantJugadores {
+  grid-area: select;
+  background: rgba(170, 170, 170, 0.1);
+  color: #ffffff;
+  border-radius: 16px;
+  font-size: 22px;
+  width: 100%;
+  padding: 20px 16px;
+}
+
+dialog#playWindow select#cantJugadores option {
+  font-size: 22px;
+  color: #000;
+}
+
+dialog#playWindow form button {
+  grid-area: button;
+}
+
+dialog#loginWindow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  padding: 28px 20px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  border: none;
+}
+
+dialog#loginWindow form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "title title"
+    "user pass";
+  gap: 20px;
+}
+
+dialog#loginWindow form h2 {
+  grid-area: title;
+  color: #F2F2F2;
+}
+
+dialog#loginWindow form #username {
+  border: 2px solid #222222;
+  background: rgba(170, 170, 170, 0.1);
+  border-radius: 12px;
+  color: #fff;
+  padding: 12px 8px;
+  width: 100%;
+  grid-area: user;
+}
+dialog#loginWindow form #password {
+  border: 2px solid #222222;
+  background: rgba(170, 170, 170, 0.1);
+  border-radius: 12px;
+  padding: 12px 8px;
+  color: #fff;
+  width: 100%;
+  grid-area: pass;
+}
+
+
+input::placeholder {
+  text-transform: uppercase;
+}
+
+@media (min-width: 320px) and (max-width: 576px) {
+  dialog#playWindow {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  dialog#playWindow[open] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  dialog#playWindow form {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "form"
+      "select"
+      "button";
+    gap: 16px;
+  }
+
+  dialog#playWindow select#cantJugadores {
+    font-size: 18px;
+    padding: 14px 12px;
+  }
+}
+
+/* Login responsive */
+@media (min-width: 320px) and (max-width: 576px) {
+  dialog#loginWindow {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  dialog#loginWindow[open] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  dialog#loginWindow form {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "title"
+      "user"
+      "pass";
+    gap: 16px;
+  }
+
+  dialog#loginWindow form h2 {
+    text-align: center;
+    font-size: 20px;
+  }
+
+  dialog#loginWindow form #username,
+  dialog#loginWindow form #password {
+    font-size: 16px;
+    padding: 10px 8px;
+    width: 100%;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 992px) {
+  dialog#loginWindow {
+    max-width: 480px;
+  }
+
+  dialog#loginWindow form {
+    gap: 18px;
+  }
+}
